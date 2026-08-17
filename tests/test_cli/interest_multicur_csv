@@ -1,6 +1,6 @@
-Date,Amount,Amount (Currency)
-2022-05-06,3.0,GBP
-2022-05-07,4.0,GBP
-2022-05-08,5.0,USD
-2022-05-09,1.0,USD
-2022-05-10,1.0,EUR
+Date,Amount,Amount (Currency),GBP Equivalent,GBP Equivalent (Currency)
+2022-05-06,3.0,GBP,3.0,GBP
+2022-05-07,4.0,GBP,4.0,GBP
+2022-05-08,5.0,USD,2.50,GBP
+2022-05-09,1.0,USD,0.50,GBP
+2022-05-10,1.0,EUR,1.0,GBP

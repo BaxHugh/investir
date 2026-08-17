@@ -6,7 +6,7 @@ from typing import TypeVar
 
 from investir.config import config
 from investir.const import BASE_CURRENCY
-from investir.exceptions import AmbiguousTickerError
+from investir.exceptions import AmbiguousTickerError, InvestirError
 from investir.prettytable import Field, Format, OutputFormat, PrettyTable
 from investir.taxcalculator import TaxCalculator
 from investir.transaction import (
@@ -237,22 +237,44 @@ class OutputGenerator:
     def _create_interest_table(
         self, filters: Sequence[Callable] | None = None
     ) -> PrettyTable:
-        table = PrettyTable(
-            [
-                Field("Date", Format.DATE),
-                Field("Amount", Format.MONEY, show_sum=True),
-            ]
-        )
+        def to_gbp(money):
+            if money.currency == BASE_CURRENCY:
+                return money
+            if (
+                converted := self._taxcalc._findata.convert_money(
+                    money, BASE_CURRENCY, tr.date
+                )
+            ) is None:
+                raise InvestirError(
+                    f"Failed to get historical exchange rate for "
+                    f"{BASE_CURRENCY}-{money.currency} on {tr.date}"
+                )
+            return converted
 
         transactions = list(multifilter(filters, self._trhistory.interest))
         last_idx = len(transactions) - 1
+
+        all_gbp = all(tr.total.currency == BASE_CURRENCY for tr in transactions)
+
+        fields = [
+            Field("Date", Format.DATE),
+            Field("Amount", Format.MONEY, show_sum=True),
+        ]
+        if not all_gbp:
+            fields.append(Field("GBP Equivalent", Format.MONEY, show_sum=True))
+
+        table = PrettyTable(fields)
 
         for idx, tr in enumerate(transactions):
             divider = (
                 idx == last_idx or tr.tax_year() != transactions[idx + 1].tax_year()
             )
 
-            table.add_row([tr.date, tr.total], divider=divider)
+            row = [tr.date, tr.total]
+            if not all_gbp:
+                row.append(to_gbp(tr.total))
+
+            table.add_row(row, divider=divider)
 
         return table
 

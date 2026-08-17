@@ -2,31 +2,43 @@
     [
         "Date",
         "Amount",
-        "Amount (Currency)"
+        "Amount (Currency)",
+        "GBP Equivalent",
+        "GBP Equivalent (Currency)"
     ],
     {
         "Amount": "1.70",
         "Amount (Currency)": "GBP",
-        "Date": "2021-10-15"
+        "Date": "2021-10-15",
+        "GBP Equivalent": "1.70",
+        "GBP Equivalent (Currency)": "GBP"
     },
     {
         "Amount": "1.59",
         "Amount (Currency)": "GBP",
-        "Date": "2022-01-15"
+        "Date": "2022-01-15",
+        "GBP Equivalent": "1.59",
+        "GBP Equivalent (Currency)": "GBP"
     },
     {
         "Amount": "1.61",
         "Amount (Currency)": "GBP",
-        "Date": "2022-04-15"
+        "Date": "2022-04-15",
+        "GBP Equivalent": "1.61",
+        "GBP Equivalent (Currency)": "GBP"
     },
     {
         "Amount": "1.58",
         "Amount (Currency)": "GBP",
-        "Date": "2022-07-15"
+        "Date": "2022-07-15",
+        "GBP Equivalent": "1.58",
+        "GBP Equivalent (Currency)": "GBP"
     },
     {
         "Amount": "1.81",
         "Amount (Currency)": "GBP",
-        "Date": "2023-01-15"
+        "Date": "2023-01-15",
+        "GBP Equivalent": "1.81",
+        "GBP Equivalent (Currency)": "GBP"
     }
 ]

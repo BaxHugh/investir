@@ -358,6 +358,8 @@ def interest_command(
     files: CsvArg,
     tax_year: TaxYearOpt = None,
     format: OutputFormatOpt = OutputFormat.TEXT,
+    rates_provider: RatesProviderOpt = RatesProvider.YAHOO_FINANCE,
+    rates_file: RatesFileOpt = None,
 ) -> None:
     """
     Show interest earned on cash.
