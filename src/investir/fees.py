@@ -23,13 +23,15 @@ def arithmetic_op(fn: ArithmeticFn, a: "Fees", b: "Fees") -> "Fees":
     )
 
 
-def scalar_op(fn: ScalarFn, fees: "Fees") -> "Fees":
+def scalar_op(
+    fn: ScalarFn, fees: "Fees", default_currency: Currency | None = None
+) -> "Fees":
     return Fees(
         stamp_duty=fn(fees.stamp_duty),
         forex=fn(fees.forex),
         finra=fn(fees.finra),
         sec=fn(fees.sec),
-        default_currency=fees.default_currency,
+        default_currency=default_currency or fees.default_currency,
     )
 
 
