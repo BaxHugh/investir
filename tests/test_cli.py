@@ -188,9 +188,21 @@ test_data2 = [
 
 
 @pytest.mark.parametrize("cmd,expected", test_data2)
-def test_cli_output_multiple_currencies(request, execute, cmd, expected):
+def test_cli_output_multiple_currencies(request, execute, tmp_path, cmd, expected):
     expected_output = TEST_DIR / expected
-    result = execute([*shlex.split(cmd), DATA_FILE2])
+    args = shlex.split(cmd)
+
+    if args[0] == "interest":
+        rates_file = tmp_path / "exchange_rates.csv"
+        rates_file.write_text(
+            "Date,Currency,Rate\n"
+            "2022-05-08,USD,2.0\n"
+            "2022-05-09,USD,2.0\n"
+            "2022-05-10,EUR,1.0\n"
+        )
+        args = [*args, "--rates-file", str(rates_file)]
+
+    result = execute([*args, DATA_FILE2])
 
     if request.config.getoption("--regen-outputs"):
         expected_output.write_text(result.stdout)

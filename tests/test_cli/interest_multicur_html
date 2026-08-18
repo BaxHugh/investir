@@ -3,32 +3,39 @@
         <tr>
             <th>Date</th>
             <th>Amount</th>
+            <th>GBP Equivalent (GBP)</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td>06/05/2022</td>
             <td>3.00 GBP</td>
+            <td>3.00</td>
         </tr>
         <tr>
             <td>07/05/2022</td>
             <td>4.00 GBP</td>
+            <td>4.00</td>
         </tr>
         <tr>
             <td>08/05/2022</td>
             <td>5.00 USD</td>
+            <td>2.50</td>
         </tr>
         <tr>
             <td>09/05/2022</td>
             <td>1.00 USD</td>
+            <td>0.50</td>
         </tr>
         <tr>
             <td>10/05/2022</td>
             <td>1.00 EUR</td>
+            <td>1.00</td>
         </tr>
         <tr>
             <td></td>
-            <td>7.00 GBP<br>6.00 USD<br>1.00 EUR</td>
+            <td></td>
+            <td>11.00</td>
         </tr>
     </tbody>
 </table>
