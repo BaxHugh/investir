@@ -48,7 +48,7 @@ def read_monetary_field(row: Row, amount_field: str) -> Money | None:
 class Trading212Parser(ParserBase):
     SCHEMA: Final = (
         F("Action", required=True),
-        F("Time", required=True),
+        F("Time (UTC)", required=True),
         F("Notes"),
         F("ID"),
         F("ISIN"),
@@ -141,7 +141,7 @@ class Trading212Parser(ParserBase):
                 continue
 
             if fn := parse_fn.get(tr_type):
-                timestamp = parse_timestamp(row["Time"])
+                timestamp = parse_timestamp(row["Time (UTC)"])
                 tr_id = row["ID"]
 
                 if timestamp.tzinfo is None:
